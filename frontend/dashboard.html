@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container dashboard">
+        <h2>Личный кабинет</h2>
+        <div id="alertMessage" class="alert"></div>
+        
+        <div class="user-info" id="userInfo">
+            <h3>Загрузка информации...</h3>
+        </div>
+        
+        <button onclick="logout()" class="btn logout-btn">Выйти</button>
+    </div>
+
+    <script>
+        // Проверка авторизации
+        const userId = localStorage.getItem('userId');
+        if (!userId) {
+            window.location.href = 'login.html';
+        }
+
+        // Загрузка информации о пользователе
+        async function loadUserInfo() {
+            try {
+                const response = await fetch(`http://127.0.0.1:8000/api/user/${userId}`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('userInfo').innerHTML = `
+                        <h3>Добро пожаловать, ${data.username}!</h3>
+                        <p><strong>ID:</strong> ${data.id}</p>
+                        <p><strong>Email:</strong> ${data.email}</p>
+                        <p><strong>Дата регистрации:</strong> ${new Date(data.created_at).toLocaleString()}</p>
+                    `;
+                } else {
+                    showMessage('Ошибка загрузки данных', 'error');
+                }
+            } catch (error) {
+                showMessage('Ошибка соединения с сервером', 'error');
+                console.error('Error:', error);
+            }
+        }
+
+        // Функция выхода
+        function logout() {
+            localStorage.removeItem('userId');
+            window.location.href = 'login.html';
+        }
+
+        // Загружаем информацию при загрузке страницы
+        loadUserInfo();
+    </script>
+</body>
+</html>

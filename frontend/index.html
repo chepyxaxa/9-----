@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Добро пожаловать!</h2>
+        <p style="text-align: center; margin: 20px 0;">Выберите действие:</p>
+        
+        <a href="login.html" style="text-decoration: none;">
+            <button class="btn" style="margin-bottom: 10px;">Войти</button>
+        </a>
+        
+        <a href="register.html" style="text-decoration: none;">
+            <button class="btn">Зарегистрироваться</button>
+        </a>
+    </div>
+
+    <script>
+        // Если уже авторизован - перенаправляем в кабинет
+        if (localStorage.getItem('userId')) {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>
